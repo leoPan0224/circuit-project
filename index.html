@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Project - Sequential Circuit Design Automation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* 根據你的參考圖自訂邊框顏色 */
+        .border-red { border: 2px solid #dc3545 !important; border-radius: 5px; }
+        .border-blue { border: 2px solid #0d6efd !important; border-radius: 5px; }
+        .border-green { border: 2px solid #198754 !important; border-radius: 5px; }
+        .section-title { font-size: 0.9rem; font-weight: bold; text-transform: uppercase; margin-bottom: 15px; color: #333; }
+        body { background-color: #f4f6f9; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-dark bg-dark shadow-sm">
+        <div class="container-fluid px-4">
+            <span class="navbar-brand mb-0 h1">
+                <i class="bi bi-cpu"></i> Sequential Circuit Design Automation System
+            </span>
+            <span class="navbar-text text-white">
+                元智大學 | 學號：1140542 | 潘立晨
+            </span>
+        </div>
+    </nav>
+
+    <div class="container-fluid p-4">
+        <div class="row g-4">
+            
+            <div class="col-md-3">
+                <div class="bg-white p-3 border-red h-100 shadow-sm">
+                    <div class="mb-4">
+                        <div class="section-title">1. Model Type</div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="modelType" id="mealy" value="Mealy" checked>
+                            <label class="form-check-label" for="mealy">Mealy Model</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="modelType" id="moore" value="Moore">
+                            <label class="form-check-label" for="moore">Moore Model</label>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="mb-4">
+                        <div class="section-title">2. Flip-Flop Type</div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="ffType" id="jkFF" value="JK" checked>
+                            <label class="form-check-label" for="jkFF">JK Flip-Flop</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="ffType" id="dFF" value="D">
+                            <label class="form-check-label" for="dFF">D Flip-Flop</label>
+                        </div>
+                    </div>
+                    <hr>
+                    <div>
+                        <div class="section-title">3. State Table Input</div>
+                        <table class="table table-sm table-bordered text-center">
+                            <thead class="table-light">
+                                <tr><th>Present</th><th>X</th><th>Next</th><th>Z</th></tr>
+                            </thead>
+                            <tbody id="stateTableBody">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="bg-white p-3 border-blue h-100 shadow-sm d-flex flex-column gap-3">
+                    <div class="flex-grow-1 border p-2 rounded">
+                        <div class="section-title text-primary">Output 1: Equations</div>
+                        <div id="equationsContainer">
+                            <p class="text-muted small">等待生成...</p>
+                        </div>
+                    </div>
+                    <div class="flex-grow-1 border p-2 rounded">
+                        <div class="section-title text-primary">K-Map (Example)</div>
+                        <div id="kmapContainer" class="d-flex flex-wrap justify-content-center">
+                            </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="bg-white p-3 border-green h-100 shadow-sm d-flex flex-column">
+                    <div class="section-title text-success">Output 2: Sequential Circuit Diagram</div>
+                    <div class="border rounded flex-grow-1 d-flex align-items-center justify-content-center bg-light overflow-auto">
+                        <canvas id="circuitCanvas" width="600" height="400"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12 text-center bg-white p-3 shadow-sm border rounded">
+                <button id="generateBtn" class="btn btn-primary px-5 fw-bold">GENERATE</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+/* 微調輸入框寬度，讓表格看起來更緊湊 */
+.form-control-sm {
+    text-align: center;
+    font-weight: bold;
+}
+
+/* 將卡片標題字體稍微縮小，貼近作業圖示 */
+.card-header {
+    font-size: 0.9rem;
+    background-color: #f8f9fa;
+}
